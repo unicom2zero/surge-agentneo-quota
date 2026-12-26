@@ -1,4 +1,4 @@
-// AgentNEO quota panel v1.1.0. No hard-coded subscription URL, no cookies or MITM.
+// AgentNEO quota panel v1.1.1. No hard-coded subscription URL, no cookies or MITM.
 // Reads only the existing Proxy Group policy-path on this device.
 (function () {
   "use strict";
@@ -35,8 +35,9 @@
   function format(x,stale) {
     const remaining=Math.max(0,x.total-x.used);
     const pct=x.used/x.total*100, remainingPct=remaining/x.total*100;
-    const filled=Math.max(0,Math.min(12,Math.round(pct/100*12)));
-    const progress="█".repeat(filled)+"░".repeat(12-filled);
+    const segments=8;
+    const filled=x.used===0?0:x.used>=x.total?segments:Math.max(1,Math.min(segments-1,Math.round(pct/100*segments)));
+    const progress=Array.from({length:segments},(_,i)=>i<filled?"●":"○").join("\u2009");
     const validReset=x.reset && Number.isFinite(Date.parse(x.reset.replace(" ","T")+"+08:00")) && Date.parse(x.reset.replace(" ","T")+"+08:00")>Date.now();
     const lines=[
       "剩余 "+(remaining/GiB).toFixed(2)+" GB · "+remainingPct.toFixed(1)+"%",
