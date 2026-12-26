@@ -1,4 +1,4 @@
-// AgentNEO quota panel v1.1.1. No hard-coded subscription URL, no cookies or MITM.
+// AgentNEO quota panel v1.1.2. No hard-coded subscription URL, no cookies or MITM.
 // Reads only the existing Proxy Group policy-path on this device.
 (function () {
   "use strict";
@@ -40,14 +40,12 @@
     const progress=Array.from({length:segments},(_,i)=>i<filled?"●":"○").join("\u2009");
     const validReset=x.reset && Number.isFinite(Date.parse(x.reset.replace(" ","T")+"+08:00")) && Date.parse(x.reset.replace(" ","T")+"+08:00")>Date.now();
     const lines=[
-      "剩余 "+(remaining/GiB).toFixed(2)+" GB · "+remainingPct.toFixed(1)+"%",
-      "已用 "+(x.used/GiB).toFixed(2)+" / "+(x.total/GiB).toFixed(2)+" GB",
+      "已用："+(x.used/GiB).toFixed(2)+" / "+(x.total/GiB).toFixed(2)+" GB",
       progress+" "+pct.toFixed(1)+"%",
-      ...(validReset ? ["流量重置 "+x.reset+(x.resetCached?"（上次）":"")] : ["重置时间 暂未获取"]),
-      "套餐到期 "+(x.expire?dt(x.expire*1000,true):"未知"),
-      (stale?"更新失败 · 上次 ":"更新 ")+dt(x.at,false)
+      ...(validReset ? ["流量重置："+x.reset+(x.resetCached?"（上次）":"")] : ["流量重置：暂未获取"]),
+      "套餐到期："+(x.expire?dt(x.expire*1000,true):"未知")
     ];
-    return {title:"AgentNEO 流量",content:lines.join("\n"),style:stale?"alert":(remainingPct<=5?"error":remainingPct<=20?"alert":"good")};
+    return {title:stale?"AgentNEO 流量（刷新失败）":"AgentNEO 流量",content:lines.join("\n"),style:stale?"alert":(remainingPct<=5?"error":remainingPct<=20?"alert":"good")};
   }
   function fallback() {
     try {
@@ -102,7 +100,7 @@
     } catch (_) {
       const meta=labels(body);
       if(!headOnly && Number.isFinite(meta.remaining)){
-        done({title:"AgentNEO 流量",content:"剩余 "+meta.remaining.toFixed(2)+" GB（订阅节点名）\n总额度 / 已用 暂不可核验\n流量重置 "+(meta.reset||"未知")+"\n套餐到期 "+(meta.expiry||"未知"),style:"info"});
+        done({title:"AgentNEO 流量",content:"已用：暂不可核验（剩余 "+meta.remaining.toFixed(2)+" GB）\n流量重置："+(meta.reset||"未知")+"\n套餐到期："+(meta.expiry||"未知"),style:"info"});
         return true;
       }
       return false;
