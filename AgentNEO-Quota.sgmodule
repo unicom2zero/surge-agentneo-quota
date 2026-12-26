@@ -1,0 +1,10 @@
+#!name=AgentNEO 流量面板
+#!desc=v1.1.0｜已用/剩余、流量重置、套餐到期。读取现有「🚀 我的节点」订阅；无 Cookie、无 MITM。
+#!version=1.1.0
+#!category=工具
+
+[Panel]
+AgentNEOQuota = title="AgentNEO 流量",content="轻点刷新获取剩余流量",style=info,script-name=AgentNEOQuota,update-interval=900
+
+[Script]
+AgentNEOQuota = type=generic,script-path=https://raw.githubusercontent.com/unicom2zero/surge-agentneo-quota/4d9bd7477459f767fa01d038a0944e54de98aed3/AgentNEO-Quota.js,timeout=30
